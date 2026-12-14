@@ -90,7 +90,7 @@ label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px;font-wei
 <p class="note" id="feedback" aria-live="polite"></p>
 </section>
 <section class="card"><p class="note">تنبيه: هذه معادلات تقديرية من الملف والصورة وليست تقييماً طبياً لاحتياجك الشخصي. قد تختلف الاحتياجات حسب العمر والطول والنشاط والحالة الصحية. استشر مختصاً عند الحاجة.</p></section>
-</main><footer>حاسبة السعرات والماكروز</footer></div>
+</main><footer>حاسبة الوزن المثالي</footer></div>
 <script>
 const $=id=>document.getElementById(id);
 let mode='both', report='';
@@ -110,7 +110,7 @@ function calculate(){
  put('bCal',fmt(bc,0));put('bPro',fmt(bp));put('bFat',fmt(bf));put('bCarb',fmt(bcar));put('bFiber',fmt(bfi));
  put('bEq1',fmt(w)+' × 26 = '+fmt(bc));put('bEq2',fmt(w)+' × 1.8 = '+fmt(bp));
  put('bEq3',fmt(bc)+' × 0.033 = '+fmt(bf));put('bRem',fmt(br)+' kcal');put('bEq5',fmt(br)+' ÷ 4 = '+fmt(bcar));put('bEq6',fmt(bc)+' × 0.014 = '+fmt(bfi));setRing('B',bp,bf,bcar);
- report=`حاسبة السعرات والماكروز\nالوزن: ${w} كجم\n\nالطريقة الأولى (الملف):\nالسعرات ${fmt(ac)} kcal\nالبروتين ${fmt(ap)} g\nالدهون ${fmt(af)} g\nالكربوهيدرات ${fmt(acar)} g\n\nالطريقة الثانية (الصورة):\nالسعرات ${fmt(bc)} kcal\nالبروتين ${fmt(bp)} g\nالدهون ${fmt(bf)} g\nالكربوهيدرات ${fmt(bcar)} g\nالألياف ${fmt(bfi)} g`;
+ report=`حاسبة الوزن المثالي\nالوزن: ${w} كجم\n\nالطريقة الأولى (الملف):\nالسعرات ${fmt(ac)} kcal\nالبروتين ${fmt(ap)} g\nالدهون ${fmt(af)} g\nالكربوهيدرات ${fmt(acar)} g\n\nالطريقة الثانية (الصورة):\nالسعرات ${fmt(bc)} kcal\nالبروتين ${fmt(bp)} g\nالدهون ${fmt(bf)} g\nالكربوهيدرات ${fmt(bcar)} g\nالألياف ${fmt(bfi)} g`;
 }
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.mode;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));calculate()}));
 ['weight','numerator','denominator'].forEach(id=>$(id).addEventListener('input',()=>{calculate();division()}));
