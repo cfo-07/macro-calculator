@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حاسبة الماكروز">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>حاسبة السعرات والماكروز</title>
+<style>
+:root{color-scheme:light;--navy:#102a43;--blue:#176b87;--bg:#f3f6fa;--card:#fff;--muted:#65758b;--line:#e3eaf1;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:#172b4d}
+header{background:linear-gradient(135deg,#102a43,#176b87);color:white;padding:26px 18px 30px;border-radius:0 0 24px 24px}
+.wrap{max-width:760px;margin:auto;padding:0 15px 35px}h1{font-size:24px;margin:0 0 7px}header p{margin:0;color:#d9e8f0;font-size:14px}
+main{margin-top:-15px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 4px 16px #17324d0a}
+h2{font-size:18px;margin:0 0 13px}.sub{font-size:13px;color:var(--muted);margin:-6px 0 13px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input{width:100%;padding:13px 12px;border:1px solid #cbd6e2;border-radius:12px;font-size:17px;background:white;color:#172b4d}
+.inputrow{display:grid;grid-template-columns:1fr 75px;gap:9px;align-items:end}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+button{border:0;border-radius:12px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.tab{background:#edf2f7;color:#42546a}.tab.active{background:var(--navy);color:white}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.metric{border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}
+.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;margin:5px 0 2px;overflow-wrap:anywhere}.metric small{color:var(--muted)}
+.formula{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.formula:last-child{border:0}.formula b{white-space:nowrap}
+.highlight{background:#edf8f3;border-color:#c8e8d9}.highlight strong{color:var(--green)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.primary{background:var(--navy);color:white}.secondary{background:#eaf0f5;color:#263d55}
+.note{font-size:12px;line-height:1.7;color:var(--muted)}
+.hidden{display:none!important}.stepnum{display:inline-grid;place-items:center;background:#e8f1f6;color:var(--blue);width:25px;height:25px;border-radius:50%;margin-left:6px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(min-width:650px){.results{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>حاسبة السعرات والماكروز</h1><p>حاسبة تفاعلية تجمع معادلات الملف والصورة في مكان واحد</p></div></header>
+<div class="wrap"><main>
+<section class="card">
+<h2>وزنك الحالي</h2>
+<div class="inputrow"><div><label for="weight">الوزن بالكيلوغرام</label><input id="weight" type="number" min="0.1" max="500" step="0.1" value="100" inputmode="decimal"></div><div><label>&nbsp;</label><button class="secondary" id="reset">إعادة ضبط</button></div></div>
+</section>
+<section class="card">
+<h2>اختر طريقة الحساب</h2>
+<div class="tabs">
+<button class="tab active" data-mode="both">الطريقتان</button>
+<button class="tab" data-mode="file">الملف ×22</button>
+<button class="tab" data-mode="image">الصورة ×26</button>
+</div>
+</section>
+<section class="card" id="fileSection">
+<h2><span class="stepnum">1–5</span> الطريقة الأولى — الملف الأصلي</h2>
+<p class="sub">معامل السعرات 22، ومعامل البروتين 1.6</p>
+<div class="results">
+<div class="metric"><span>السعرات الحرارية</span><strong id="aCal">—</strong><small>kcal يومياً</small></div>
+<div class="metric"><span>البروتين</span><strong id="aPro">—</strong><small>جرام يومياً</small></div>
+<div class="metric"><span>الدهون</span><strong id="aFat">—</strong><small>جرام يومياً</small></div>
+<div class="metric"><span>الكربوهيدرات</span><strong id="aCarb">—</strong><small>جرام يومياً</small></div>
+</div>
+<div class="formula"><span>1. السعرات = الوزن × 22</span><b id="aEq1">—</b></div>
+<div class="formula"><span>2. البروتين = الوزن × 1.6</span><b id="aEq2">—</b></div>
+<div class="formula"><span>3. الدهون = السعرات × 0.033</span><b id="aEq3">—</b></div>
+<div class="formula"><span>4. المتبقي = السعرات − (البروتين × 4) − (الدهون × 9)</span><b id="aRem">—</b></div>
+<div class="formula"><span>5. الكربوهيدرات = المتبقي ÷ 4</span><b id="aEq5">—</b></div>
+</section>
+<section class="card" id="imageSection">
+<h2><span class="stepnum">1–6</span> الطريقة الثانية — معادلات الصورة</h2>
+<p class="sub">معامل السعرات 26، ومعامل البروتين 1.8</p>
+<div class="results">
+<div class="metric"><span>السعرات الحرارية</span><strong id="bCal">—</strong><small>kcal يومياً</small></div>
+<div class="metric"><span>البروتين</span><strong id="bPro">—</strong><small>جرام يومياً</small></div>
+<div class="metric"><span>الدهون</span><strong id="bFat">—</strong><small>جرام يومياً</small></div>
+<div class="metric"><span>الكربوهيدرات</span><strong id="bCarb">—</strong><small>جرام يومياً</small></div>
+<div class="metric"><span>الألياف</span><strong id="bFiber">—</strong><small>جرام يومياً</small></div>
+</div>
+<div class="formula"><span>1. السعرات = الوزن × 26</span><b id="bEq1">—</b></div>
+<div class="formula"><span>2. البروتين = الوزن × 1.8</span><b id="bEq2">—</b></div>
+<div class="formula"><span>3. الدهون = السعرات × 0.033</span><b id="bEq3">—</b></div>
+<div class="formula"><span>4. المتبقي = السعرات − (البروتين × 4) − (الدهون × 9)</span><b id="bRem">—</b></div>
+<div class="formula"><span>5. الكربوهيدرات = المتبقي ÷ 4</span><b id="bEq5">—</b></div>
+<div class="formula"><span>6. الألياف = السعرات × 0.014</span><b id="bEq6">—</b></div>
+</section>
+<section class="card">
+<h2><span class="stepnum">7</span> معادلة القسمة</h2>
+<p class="sub">يمكنك تعديل الرقمين. القيمة الافتراضية حسب توضيحك: 100 ÷ 30</p>
+<div class="split">
+<div><label for="numerator">الرقم الأول</label><input id="numerator" type="number" value="100" step="any" inputmode="decimal"></div>
+<div><label for="denominator">الرقم الثاني</label><input id="denominator" type="number" value="30" step="any" inputmode="decimal"></div>
+</div>
+<div class="metric highlight" style="margin-top:12px"><span>الناتج</span><strong id="divisionResult">3.33</strong><small id="divisionEquation">100 ÷ 30</small></div>
+</section>
+<section class="card">
+<h2>نسخ النتائج</h2>
+<div class="actions"><button class="primary" id="copy">نسخ التقرير</button><button class="secondary" id="share">مشاركة التقرير</button></div>
+<p class="note" id="feedback" aria-live="polite"></p>
+</section>
+<section class="card"><p class="note">تنبيه: هذه معادلات تقديرية من الملف والصورة وليست تقييماً طبياً لاحتياجك الشخصي. قد تختلف الاحتياجات حسب العمر والطول والنشاط والحالة الصحية. استشر مختصاً عند الحاجة.</p></section>
+</main><footer>حاسبة السعرات والماكروز</footer></div>
+<script>
+const $=id=>document.getElementById(id);
+let mode='both', report='';
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}):'—';
+function put(id,v){$(id).textContent=v}
+function calculate(){
+ const w=Number($('weight').value), valid=$('weight').value.trim()!==''&&Number.isFinite(w)&&w>0&&w<=500;
+ $('fileSection').classList.toggle('hidden',mode==='image');
+ $('imageSection').classList.toggle('hidden',mode==='file');
+ if(!valid){['aCal','aPro','aFat','aCarb','aEq1','aEq2','aEq3','aRem','aEq5','bCal','bPro','bFat','bCarb','bFiber','bEq1','bEq2','bEq3','bRem','bEq5','bEq6'].forEach(id=>put(id,'—'));return}
+ const ac=w*22,ap=w*1.6,af=ac*.033,ar=ac-ap*4-af*9,acar=ar/4;
+ const bc=w*26,bp=w*1.8,bf=bc*.033,br=bc-bp*4-bf*9,bcar=br/4,bfi=bc*.014;
+ put('aCal',fmt(ac,0));put('aPro',fmt(ap));put('aFat',fmt(af));put('aCarb',fmt(acar));
+ put('aEq1',fmt(w)+' × 22 = '+fmt(ac));put('aEq2',fmt(w)+' × 1.6 = '+fmt(ap));
+ put('aEq3',fmt(ac)+' × 0.033 = '+fmt(af));put('aRem',fmt(ar)+' kcal');put('aEq5',fmt(ar)+' ÷ 4 = '+fmt(acar));
+ put('bCal',fmt(bc,0));put('bPro',fmt(bp));put('bFat',fmt(bf));put('bCarb',fmt(bcar));put('bFiber',fmt(bfi));
+ put('bEq1',fmt(w)+' × 26 = '+fmt(bc));put('bEq2',fmt(w)+' × 1.8 = '+fmt(bp));
+ put('bEq3',fmt(bc)+' × 0.033 = '+fmt(bf));put('bRem',fmt(br)+' kcal');put('bEq5',fmt(br)+' ÷ 4 = '+fmt(bcar));put('bEq6',fmt(bc)+' × 0.014 = '+fmt(bfi));
+ report=`حاسبة السعرات والماكروز\nالوزن: ${w} كجم\n\nالطريقة الأولى (الملف):\nالسعرات ${fmt(ac)} kcal\nالبروتين ${fmt(ap)} g\nالدهون ${fmt(af)} g\nالكربوهيدرات ${fmt(acar)} g\n\nالطريقة الثانية (الصورة):\nالسعرات ${fmt(bc)} kcal\nالبروتين ${fmt(bp)} g\nالدهون ${fmt(bf)} g\nالكربوهيدرات ${fmt(bcar)} g\nالألياف ${fmt(bfi)} g`;
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.mode;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));calculate()}));
+['weight','numerator','denominator'].forEach(id=>$(id).addEventListener('input',()=>{calculate();division()}));
+function division(){const x=Number($('numerator').value),y=Number($('denominator').value),ok=$('numerator').value.trim()!==''&&$('denominator').value.trim()!==''&&Number.isFinite(x)&&Number.isFinite(y)&&y!==0;put('divisionResult',ok?fmt(x/y,4):'—');put('divisionEquation',ok?`${fmt(x)} ÷ ${fmt(y)}`:'أدخل مقاماً لا يساوي صفراً')}
+$('reset').addEventListener('click',()=>{$('weight').value='100';$('numerator').value='100';$('denominator').value='30';mode='both';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode==='both'));calculate();division()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(report+'\n\nالخطوة السابعة: '+$('divisionEquation').textContent+' = '+$('divisionResult').textContent);$('feedback').textContent='تم نسخ التقرير.'}catch(e){$('feedback').textContent='تعذر النسخ تلقائياً؛ جرّب المشاركة.'}});
+$('share').addEventListener('click',async()=>{const t=report+'\n\nالخطوة السابعة: '+$('divisionEquation').textContent+' = '+$('divisionResult').textContent;try{if(navigator.share)await navigator.share({title:'نتائج حاسبة الماكروز',text:t});else{await navigator.clipboard.writeText(t);$('feedback').textContent='تم نسخ التقرير للمشاركة.'}}catch(e){}});
+calculate();division();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
